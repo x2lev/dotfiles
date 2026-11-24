@@ -50,9 +50,10 @@ local ide          = "code-oss"
 
 hl.on("hyprland.start", function ()
   hl.exec_cmd("~/.cache/wal/templates/colors.fish")
-  hl.exec_cmd("nm-applet & blueman-applet & mako & udiskie")
+  hl.exec_cmd("nm-applet & mako & udiskie")
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
   hl.exec_cmd("wl-paste --type image --watch cliphist store")
+  hl.exec_cmd("waybar & hyrsunset & hyprpaper")
 end)
 
 
@@ -447,7 +448,7 @@ hl.window_rule({
     -- Auto-float some windows that benefit from it (relies on titles)
     name  = "auto-float-named",
     match = {
-        title = "Pick Files|File Upload",
+        title = "Pick Files|File Upload|overskride",
     },
     float = true,
 })
