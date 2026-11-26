@@ -36,7 +36,7 @@ local browser      = "firefox"
 local alt_browser  = "chromium"
 local music        = "tidal-hifi"
 local alt_music    = "youtube-music" -- firefox --new-window music.youtube.com
-local ide          = "code-oss"
+local ide          = "code"
 
 
 -------------------
@@ -51,6 +51,7 @@ local ide          = "code-oss"
 hl.on("hyprland.start", function ()
   hl.exec_cmd("~/.cache/wal/templates/colors.fish")
   hl.exec_cmd("nm-applet & blueman-applet & mako & udiskie")
+  hl.exec_cmd("waybar")
   hl.exec_cmd("wl-paste --type text --watch cliphist store")
   hl.exec_cmd("wl-paste --type image --watch cliphist store")
 end)
@@ -306,7 +307,7 @@ hl.bind(main_mod .. " + K", hl.dsp.layout("swapsplit"))    -- dwindle only
 hl.bind(main_mod .. " + V", hl.dsp.exec_cmd('cliphist list | fuzzel --dmenu | cliphist decode | wl-copy'))
 hl.bind(main_mod .. " + SHIFT + V", hl.dsp.exec_cmd('cliphist list | fuzzel --dmenu | cliphist delete'))
 hl.bind(main_mod .. " + SHIFT + C", hl.dsp.exec_cmd('hyprpicker -a && notify-send "Color Copied" "$(wl-paste)" -t 3000'))
-hl.bind(main_mod .. " + W", hl.dsp.exec_cmd('systemctl --user restart waybar'))
+hl.bind(main_mod .. " + W", hl.dsp.exec_cmd('killall -eq waybar && waybar'))
 hl.bind(main_mod .. " + H", hl.dsp.exec_cmd('hyprctl reload && notify-send -t 1000 -i ~/Downloads/favicon.png "Hyprland Reloaded!" "You\'re good to go!"'))
 
 -- Move focus with main_mod + arrow keys
