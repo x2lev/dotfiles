@@ -35,8 +35,8 @@ local menu         = "fuzzel"
 local browser      = "firefox"
 local alt_browser  = "chromium"
 local music        = "tidal-hifi"
-local alt_music    = "youtube-music" -- firefox --new-window music.youtube.com
-local ide          = "code-oss"
+local alt_music    = "youtube-music" -- "firefox --new-window music.youtube.com"
+local ide          = "code"
 
 
 -------------------
@@ -307,7 +307,7 @@ hl.bind(main_mod .. " + K", hl.dsp.layout("swapsplit"))    -- dwindle only
 hl.bind(main_mod .. " + V", hl.dsp.exec_cmd('cliphist list | fuzzel --dmenu | cliphist decode | wl-copy'))
 hl.bind(main_mod .. " + SHIFT + V", hl.dsp.exec_cmd('cliphist list | fuzzel --dmenu | cliphist delete'))
 hl.bind(main_mod .. " + SHIFT + C", hl.dsp.exec_cmd('hyprpicker -a && notify-send "Color Copied" "$(wl-paste)" -t 3000'))
-hl.bind(main_mod .. " + W", hl.dsp.exec_cmd('killall -q hyprpaper && hyprpaper & disown'))
+hl.bind(main_mod .. " + W", hl.dsp.exec_cmd('killall -eq waybar && waybar'))
 hl.bind(main_mod .. " + H", hl.dsp.exec_cmd('hyprctl reload && notify-send -t 1000 -i ~/Downloads/favicon.png "Hyprland Reloaded!" "You\'re good to go!"'))
 
 -- Move focus with main_mod + arrow keys
@@ -316,7 +316,44 @@ hl.bind(main_mod .. " + right", hl.dsp.focus({ direction = "right" }))
 hl.bind(main_mod .. " + up",    hl.dsp.focus({ direction = "up" }))
 hl.bind(main_mod .. " + down",  hl.dsp.focus({ direction = "down" }))
 
--- Switch workspaces with main_mod + [0-9]
+local function snap(dir)
+  return function()
+    local w = hl.get_active_window()
+    if w == nil then return end
+    local mon = w.monitor or hl.get_active_monitor()
+    if mon == nil then return end
+
+    -- window size and current position (try a few property names)
+    local win_w = w.width  or (w.size and (w.size.x or w.size[1]))
+    local win_h = w.height or (w.size and (w.size.y or w.size[2]))
+    local cur_x = w.x or (w.at and (w.at.x or w.at[1]))
+    local cur_y = w.y or (w.at and (w.at.y or w.at[2]))
+    if not (win_w and win_h and cur_x and cur_y) then return end
+
+    -- logical monitor size (accounts for scaling)
+    local scale = mon.scale or 1
+    local mon_w = mon.width  / scale
+    local mon_h = mon.height / scale
+
+    local x, y = cur_x, cur_y
+    if     dir == "left"  then x = mon.x + 12
+    elseif dir == "right" then x = mon.x + mon_w - win_w - 12
+    elseif dir == "up"    then y = mon.y + 66
+    elseif dir == "down"  then y = mon.y + mon_h - win_h - 12
+    end
+
+    hl.dispatch(hl.dsp.window.move({
+      x = math.floor(x),
+      y = math.floor(y),
+    }))
+  end
+end
+
+hl.bind(main_mod .. " + CTRL + SHIFT + left",  snap("left"))
+hl.bind(main_mod .. " + CTRL + SHIFT + right", snap("right"))
+hl.bind(main_mod .. " + CTRL + SHIFT + up",    snap("up"))
+hl.bind(main_mod .. " + CTRL + SHIFT + down",  snap("down"))
+
 -- Move active window to a workspace with main_mod + SHIFT + [0-9]
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
@@ -326,16 +363,16 @@ end
 
 hl.bind(main_mod .. " + CTRL  + left",  hl.dsp.focus({ workspace = "-1" }))
 hl.bind(main_mod .. " + CTRL  + right", hl.dsp.focus({ workspace = "+1" }))
-hl.bind(main_mod .. " + CTRL  + up",    hl.dsp.workspace.toggle_special("magic"))
-hl.bind(main_mod .. " + CTRL  + down",  hl.dsp.workspace.toggle_special("magic"))
+--hl.bind(main_mod .. " + CTRL  + up",    hl.dsp.workspace.toggle_special("magic"))
+--hl.bind(main_mod .. " + CTRL  + down",  hl.dsp.workspace.toggle_special("magic"))
 hl.bind(main_mod .. " + SHIFT + left",  hl.dsp.window.move({ workspace = "-1" }))
 hl.bind(main_mod .. " + SHIFT + right", hl.dsp.window.move({ workspace = "+1" }))
-hl.bind(main_mod .. " + SHIFT + up",    hl.dsp.window.move({ workspace = "special:magic" }))
-hl.bind(main_mod .. " + SHIFT + down",  hl.dsp.window.move({ workspace = "+0" }))
+--hl.bind(main_mod .. " + SHIFT + up",    hl.dsp.window.move({ workspace = "special:magic" }))
+--hl.bind(main_mod .. " + SHIFT + down",  hl.dsp.window.move({ workspace = "+0" }))
 
 -- Example special workspace (scratchpad)
-hl.bind(main_mod .. " + A",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(main_mod .. " + SHIFT + A", hl.dsp.window.move({ workspace = "special:magic" }))
+--hl.bind(main_mod .. " + A",         hl.dsp.workspace.toggle_special("magic"))
+--hl.bind(main_mod .. " + SHIFT + A", hl.dsp.window.move({ workspace = "special:magic" }))
 
 -- hl.bind("SUPER + X", function ()
 --     if hl.get_workspace("special:minimized") then
