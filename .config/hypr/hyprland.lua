@@ -70,7 +70,7 @@ hl.env("QT_QPA_PLATFORMTHEME", "qt6ct")
 hl.env("XCURSOR_SIZE", "24")
 hl.env("HYPRCURSOR_SIZE", "24")
 hl.env("QT_SCALE_FACTOR", "2")
-hl.env("GDK_SCALE", "2")
+hl.env("GDK_SCALE", "1")
 
 hl.env("AUR_USERNAME", "x2lev")
 hl.env("AUR_PASSWORD", "Aurora80247")
@@ -234,8 +234,8 @@ hl.config({
         disable_hyprland_logo   = true, -- If true disables the random hyprland logo / anime girl background. :(
     },
     xwayland = {
-        use_nearest_neighbor = false,
-        force_zero_scaling = true,
+        use_nearest_neighbor = true,
+        force_zero_scaling = false,
     }
 })
 
@@ -307,7 +307,7 @@ hl.bind(main_mod .. " + K", hl.dsp.layout("swapsplit"))    -- dwindle only
 hl.bind(main_mod .. " + V", hl.dsp.exec_cmd('cliphist list | fuzzel --dmenu | cliphist decode | wl-copy'))
 hl.bind(main_mod .. " + SHIFT + V", hl.dsp.exec_cmd('cliphist list | fuzzel --dmenu | cliphist delete'))
 hl.bind(main_mod .. " + SHIFT + C", hl.dsp.exec_cmd('hyprpicker -a && notify-send "Color Copied" "$(wl-paste)" -t 3000'))
-hl.bind(main_mod .. " + W", hl.dsp.exec_cmd('systemctl --user restart waybar'))
+hl.bind(main_mod .. " + W", hl.dsp.exec_cmd('killall -q hyprpaper && hyprpaper & disown'))
 hl.bind(main_mod .. " + H", hl.dsp.exec_cmd('hyprctl reload && notify-send -t 1000 -i ~/Downloads/favicon.png "Hyprland Reloaded!" "You\'re good to go!"'))
 
 -- Move focus with main_mod + arrow keys
