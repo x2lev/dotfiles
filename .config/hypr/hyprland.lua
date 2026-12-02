@@ -36,6 +36,7 @@ local browser      = "firefox"
 local alt_browser  = "chromium"
 local music        = "tidal-hifi"
 local alt_music    = "youtube-music" -- "firefox --new-window music.youtube.com"
+local scrobbler    = "pgrep -x pano-scrobbler >/dev/null || pano-scrobbler -m"
 local ide          = "code"
 
 
@@ -289,8 +290,8 @@ hl.bind(main_mod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(main_mod .. " + Q", hl.dsp.window.close())
 hl.bind(main_mod .. " + B", hl.dsp.exec_cmd(browser))
 hl.bind(main_mod .. " + SHIFT + B", hl.dsp.exec_cmd(alt_browser))
-hl.bind(main_mod .. " + M", hl.dsp.exec_cmd(music))
-hl.bind(main_mod .. " + SHIFT + M", hl.dsp.exec_cmd(alt_music))
+hl.bind(main_mod .. " + M", hl.dsp.exec_cmd(music .. " && " .. scrobbler))
+hl.bind(main_mod .. " + SHIFT + M", hl.dsp.exec_cmd(alt_music .. " && " .. scrobbler))
 hl.bind(main_mod .. " + E", hl.dsp.exec_cmd(file_manager))
 hl.bind(main_mod .. " + D", hl.dsp.exec_cmd("discord"))
 hl.bind(main_mod .. " + G", hl.dsp.exec_cmd("steam"))
