@@ -17,5 +17,6 @@
 	// Unique id used for correlating crash reports sent from this instance.
 	// Do not edit this value.
 	"crash-reporter-id": "e6b31ff5-8972-44f8-b3ea-b81e27da57cf",
-	"locale": "uk"
+	"locale": "uk",
+	"password-store": "basic"
 }
